@@ -39,56 +39,52 @@ const navLinks = [
           class="flex items-center gap-2.5 no-underline shrink-0"
           style="color: var(--sc-text);"
         >
-          <span
-            class="w-9 h-9 rounded-xl flex items-center justify-center border"
-            style="background-color: var(--sc-primary-soft); border-color: var(--sc-border);"
+          <svg
+            width="32"
+            height="32"
+            viewBox="20 20 68 68"
+            fill="none"
+            class="shrink-0"
+            aria-hidden="true"
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="20 20 68 68"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                fill="var(--sc-text)"
-                d="M54.0,22.0 L76.72,35.12 L68.06,40.12 L54.0,32.0 L34.95,43.0 L34.95,52.1 L38.5,54.15 L38.5,64.15 L26.29,57.1 L26.29,38.0 Z"
-              />
-              <path
-                d="M54.0,84.61 L33.68,72.88 L39.94,69.27 L54.0,77.39 L74.26,65.7 L74.26,55.2 L70.7,53.14 L70.7,45.92 L80.51,51.6 L80.51,69.31 Z"
-                stroke="var(--sc-primary)"
-                stroke-linejoin="miter"
-                stroke-miterlimit="6"
-                stroke-width="2.4"
-              />
-              <path
-                d="M49.5,46.6 L49.5,42.8 A4.5,4.5 0 0,1 58.5,42.8 L58.5,46.6"
-                stroke="var(--sc-primary)"
-                stroke-linecap="butt"
-                stroke-width="2.8"
-              />
-              <path
-                fill="var(--sc-primary)"
-                d="M46.8,46.2 L61.2,46.2 L62.5,47.5 L62.5,50.4 L45.5,50.4 L45.5,47.5 Z"
-              />
-              <path
-                fill="var(--sc-text)"
-                d="M43.7,52.6 L64.3,52.6 L54.6,60.3 L53.4,60.3 Z"
-              />
-              <path
-                fill="var(--sc-text)"
-                d="M42.0,54.1 L50.2,60.5 L42.0,66.5 Z"
-              />
-              <path
-                fill="var(--sc-text)"
-                d="M66.0,54.1 L66.0,66.5 L57.8,60.5 Z"
-              />
-              <path
-                fill="var(--sc-text)"
-                d="M43.7,67.8 L51.6,61.7 L54.0,63.5 L56.4,61.7 L64.3,67.8 Z"
-              />
-            </svg>
-          </span>
+            <path
+              fill="var(--sc-text)"
+              d="M54.0,22.0 L76.72,35.12 L68.06,40.12 L54.0,32.0 L34.95,43.0 L34.95,52.1 L38.5,54.15 L38.5,64.15 L26.29,57.1 L26.29,38.0 Z"
+            />
+            <path
+              d="M54.0,84.61 L33.68,72.88 L39.94,69.27 L54.0,77.39 L74.26,65.7 L74.26,55.2 L70.7,53.14 L70.7,45.92 L80.51,51.6 L80.51,69.31 Z"
+              stroke="var(--sc-primary)"
+              stroke-linejoin="miter"
+              stroke-miterlimit="6"
+              stroke-width="2.4"
+            />
+            <path
+              d="M49.5,46.6 L49.5,42.8 A4.5,4.5 0 0,1 58.5,42.8 L58.5,46.6"
+              stroke="var(--sc-primary)"
+              stroke-linecap="butt"
+              stroke-width="2.8"
+            />
+            <path
+              fill="var(--sc-primary)"
+              d="M46.8,46.2 L61.2,46.2 L62.5,47.5 L62.5,50.4 L45.5,50.4 L45.5,47.5 Z"
+            />
+            <path
+              fill="var(--sc-text)"
+              d="M43.7,52.6 L64.3,52.6 L54.6,60.3 L53.4,60.3 Z"
+            />
+            <path
+              fill="var(--sc-text)"
+              d="M42.0,54.1 L50.2,60.5 L42.0,66.5 Z"
+            />
+            <path
+              fill="var(--sc-text)"
+              d="M66.0,54.1 L66.0,66.5 L57.8,60.5 Z"
+            />
+            <path
+              fill="var(--sc-text)"
+              d="M43.7,67.8 L51.6,61.7 L54.0,63.5 L56.4,61.7 L64.3,67.8 Z"
+            />
+          </svg>
           <span class="font-bold text-lg tracking-tight">{{ SCYTALO_CONFIG.name }}</span>
         </NuxtLink>
 
