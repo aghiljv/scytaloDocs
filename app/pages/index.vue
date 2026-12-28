@@ -44,12 +44,12 @@ const tours = [
     caption: 'Direct Tor chat with reply quotes & read receipts'
   },
   {
-    title: 'Vault Lock & Custom Themes',
+    title: 'Screen Security, Vault Lock & Themes',
     description:
-      'Auto-lock with password or Quick PIN, toggle Invisible mode, inspect Tor health, and pick from 6 WCAG-contrast accent colours with matching app icons.',
+      'Blocks screenshots and shields chats in Recent Apps by default, supports auto-lock with password, Quick PIN, or optional Fingerprint Unlock, and offers 6 WCAG-contrast accent colours with matching app icons.',
     src: '/images/screenshots/settings.png',
     alt: 'Scytalo Privacy and Tor Settings screen showing themes, accent swatches, and vault security',
-    caption: 'Privacy controls, Tor status & accent themes'
+    caption: 'Screen security, vault lock, Tor status & accent themes'
   }
 ]
 </script>

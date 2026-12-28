@@ -36,6 +36,10 @@ const faqs = [
   {
     q: 'Does changing the accent colour restart the app?',
     a: 'No. Scytalo applies the new accent colour immediately and defers updating your Android home screen icon until you leave the app.'
+  },
+  {
+    q: 'What happens to Biometric Unlock if I add a new fingerprint on my phone?',
+    a: 'Android automatically invalidates Scytalo\'s hardware Keystore key whenever device biometrics change. Scytalo disables biometric unlock immediately and asks for your vault password or Quick PIN until you re-enable it.'
   }
 ]
 </script>
@@ -274,7 +278,9 @@ const faqs = [
           style="color: var(--sc-muted);"
         >
           <li><strong style="color: var(--sc-text);">Appearance &amp; dynamic icon:</strong> Pick Dark, Light, or System theme plus 6 WCAG-checked accent colours. The Android home screen icon updates automatically when you leave the app (no forced restart).</li>
-          <li><strong style="color: var(--sc-text);">Vault Security:</strong> Choose auto-lock timeout (<span class="sc-code">Immediately</span>, <span class="sc-code">1 min</span>, <span class="sc-code">5 min</span>, or <span class="sc-code">15 min</span>), lock manually, or change your password / Quick PIN.</li>
+          <li><strong style="color: var(--sc-text);">Screen Security:</strong> Blocks screenshots, screen recording, and casting via <span class="sc-code">FLAG_SECURE</span>, and shields chat contents in Recent Apps while keeping the Scytalo card visible (ON by default; toggleable in Settings).</li>
+          <li><strong style="color: var(--sc-text);">Vault Security &amp; Biometrics:</strong> Choose auto-lock timeout (<span class="sc-code">Immediately</span>, <span class="sc-code">1 min</span>, <span class="sc-code">5 min</span>, or <span class="sc-code">15 min</span>), lock manually, change your password / Quick PIN, or opt into <strong style="color: var(--sc-text);">Fingerprint / Biometric Unlock</strong> (OFF by default; hardware-backed Android Keystore slot that auto-disables if a new fingerprint is enrolled).</li>
+          <li><strong style="color: var(--sc-text);">Emergency Reset (Duress Passcode):</strong> Opt-in and OFF by default. A separate 6-character code (different from your Password and Quick PIN) that silently wipes all local chats, contacts, media, and keys and opens a fresh empty vault with no warning — irreversible.</li>
           <li><strong style="color: var(--sc-text);">Block Contact:</strong> Keeps your chat history while silently rejecting all future pings and messages (404).</li>
           <li><strong style="color: var(--sc-text);">Delete Contact:</strong> Permanently removes the contact, local chat history, and attachments.</li>
           <li><strong style="color: var(--sc-text);">Wipe Identity &amp; Data Forever:</strong> Destroys your Keystore key, SQLCipher database, contacts, chats, and Tor v3 keys permanently.</li>
