@@ -1,0 +1,46 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, typecheck, and generate static site
+        run: |
+          npm run lint
+          npm run typecheck
+          npm run generate
+
+      - name: Verify static output
+        run: |
+          test -f .output/public/index.html
+          test -f .output/public/docs/index.html
+          test -f .output/public/privacy/index.html
+          test -f .output/public/child-safety/index.html
+          test -f .output/public/.nojekyll
+          test -f .output/public/CNAME

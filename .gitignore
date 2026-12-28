@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Nuxt / Nitro build artifacts
+.nuxt/
+.output/
+dist/
+.nitro/
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+id_rsa
+key.properties
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
