@@ -87,7 +87,7 @@ useHead({
         How Data Is Stored &amp; Transmitted
       </h3>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li><strong style="color: var(--sc-text);">Local device storage only:</strong> Contacts, aliases, messages, voice notes, files, and settings remain strictly on your device inside an AES-256 encrypted SQLCipher database.</li>
+        <li><strong style="color: var(--sc-text);">Local device storage only:</strong> Contacts, aliases, messages, groups, keys, and settings stay strictly on your device inside an AES-256 encrypted SQLCipher database. In the current Play Store release (<span class="sc-code">v1.1.0</span>), saved media attachments remain inside Android&apos;s private app sandbox with OS file-based encryption and no cloud backups (Vault-key local media encryption is arriving in <span class="sc-code">v1.2</span>).</li>
         <li><strong style="color: var(--sc-text);">Key protection:</strong> Your database encryption key is wrapped using your vault Password and 6-character Quick PIN via PBKDF2-HMAC-SHA256 and AES-256-GCM. If you opt in, an additional hardware-backed Android Keystore biometric slot (<span class="sc-code">BIOMETRIC_STRONG</span>, OFF by default) wraps the key and auto-invalidates whenever device biometrics change.</li>
         <li><strong style="color: var(--sc-text);">Screen security:</strong> Screenshot blocking (<span class="sc-code">FLAG_SECURE</span>) and a Recent Apps privacy shield are enabled by default to prevent OS snapshots and casual captures on your device.</li>
         <li><strong style="color: var(--sc-text);">No Android cloud backups:</strong> Android Auto Backup and device-to-device data extraction are disabled.</li>
@@ -95,6 +95,31 @@ useHead({
         <li><strong style="color: var(--sc-text);">Media privacy:</strong> Photos are resized and stripped of EXIF/GPS metadata prior to encryption.</li>
         <li><strong style="color: var(--sc-text);">External links:</strong> No link previews or thumbnails are auto-fetched. Opening any web link requires explicit confirmation and launches outside Tor in your device browser.</li>
       </ul>
+
+      <h3
+        class="text-base font-bold pt-2"
+        style="color: var(--sc-text);"
+      >
+        Security Boundaries &amp; Known Limitations (v1.1.0)
+      </h3>
+      <p>
+        No messaging app can guarantee complete untraceability. For the current Play Store Closed Testing release
+        (<span class="sc-code">v1.1.0</span>), please note: Scytalo cannot protect against compromised/rooted devices,
+        cloud-synced keyboards, or what a recipient photographs or exports; your ISP can see you connect to Tor (no bridges yet)
+        and Tor cannot stop nation-state end-to-end traffic correlation; sharing invite tokens out-of-band, opening external links,
+        weak passphrases/6-character PINs, and Google Play install metadata can still link identity or activity; saved media files
+        in <span class="sc-code">v1.1.0</span> rely on OS sandbox encryption (Vault-key media encryption arrives in
+        <span class="sc-code">v1.2</span>) and Tor&apos;s native <span class="sc-code">.onion</span> key
+        (<span class="sc-code">scytalo_tor_hs</span>) sits in the app sandbox (wiped on full wipe/duress reset); and the app
+        currently uses static <span class="sc-code">X25519</span> without Double Ratchet forward secrecy, post-quantum key exchange,
+        or an independent third-party security audit. See
+        <NuxtLink
+          to="/docs#limitations"
+          class="underline"
+          style="color: var(--sc-primary);"
+        >Security Boundaries &amp; Known Limitations</NuxtLink>
+        in the User Guide for full details.
+      </p>
 
       <h3
         class="text-base font-bold pt-2"

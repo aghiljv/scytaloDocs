@@ -13,7 +13,8 @@ const sections = [
   { id: 'groups', label: '5. Private Groups' },
   { id: 'settings', label: '6. Security & Themes' },
   { id: 'tablets', label: '7. Tablets & Foldables' },
-  { id: 'faq', label: '8. FAQ' }
+  { id: 'limitations', label: '8. Security Boundaries' },
+  { id: 'faq', label: '9. FAQ' }
 ]
 
 const faqs = [
@@ -321,13 +322,50 @@ const faqs = [
       />
     </section>
 
-    <!-- 8. Collapsible FAQ -->
+    <!-- 8. Security Boundaries & Known Limitations (v1.1) -->
+    <section
+      id="limitations"
+      class="sc-card p-6 scroll-mt-20 space-y-4"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-xl font-bold">
+          8. Security Boundaries &amp; Known Limitations
+        </h2>
+        <span
+          class="px-2.5 py-0.5 rounded-full text-xs font-semibold"
+          style="background-color: var(--sc-warning-soft); color: var(--sc-warning);"
+        >
+          Current Play Store v1.1.0
+        </span>
+      </div>
+      <p
+        class="text-sm leading-relaxed max-w-3xl"
+        style="color: var(--sc-muted);"
+      >
+        Scytalo provides <strong style="color: var(--sc-text);">private, zero-server, end-to-end encrypted messaging over Tor</strong>
+        &mdash; not guaranteed untraceability. Knowing what the current Play Store Closed Testing release
+        (<span class="sc-code">v1.1.0</span>) does <strong style="color: var(--sc-text);">not</strong> protect against helps you use it safely:
+      </p>
+      <ul
+        class="list-disc pl-5 space-y-2 text-sm leading-relaxed"
+        style="color: var(--sc-muted);"
+      >
+        <li><strong style="color: var(--sc-text);">Compromised device, spyware, or root access:</strong> Malware, root access, or cloud-synced keyboards on an unlocked phone can read what is on screen, typed text, or memory. <span class="sc-code">FLAG_SECURE</span> only blocks standard OS capture APIs.</li>
+        <li><strong style="color: var(--sc-text);">Recipient trust:</strong> Encryption ends at your contact&apos;s screen. Scytalo cannot stop a recipient from photographing their screen, exporting received media, or using a compromised phone.</li>
+        <li><strong style="color: var(--sc-text);">Network metadata &amp; Global Passive Adversary:</strong> Your ISP or Wi-Fi can see that you connect to Tor (bridges such as <span class="sc-code">obfs4</span>/Snowflake are not yet supported). Tor does not protect against a nation-state observing both peers&apos; networks simultaneously (end-to-end timing and volume correlation). Both peers must currently keep the app open in the foreground for delivery.</li>
+        <li><strong style="color: var(--sc-text);">Human OPSEC &amp; distribution:</strong> Sharing <span class="sc-code">scytalo://</span> invite tokens over SMS, WhatsApp, or email ties your identity to your keys. Opening external links leaves Tor and exposes your IP address and DNS lookup. Installing via Google Play links the install to your Google account. A weak password or 6-character Quick PIN is easier to brute-force offline if raw device storage is extracted.</li>
+        <li><strong style="color: var(--sc-text);">Local storage caveats in v1.1.0:</strong> While all database rows (messages, contacts, groups, and keys) are encrypted in AES-256 SQLCipher under your Vault key, <strong style="color: var(--sc-text);">saved media files in v1.1.0 rely on Android&apos;s private app sandbox and OS file-based encryption</strong> (Vault-key local media encryption is arriving in the next release). Tor&apos;s native daemon also stores its <span class="sc-code">.onion</span> hidden-service key (<span class="sc-code">scytalo_tor_hs</span>) inside the app sandbox so Tor can boot directly (not wrapped by your Vault passphrase, though wiped on full wipe or duress reset).</li>
+        <li><strong style="color: var(--sc-text);">Protocol &amp; audit status:</strong> Scytalo uses standard audited primitives (<span class="sc-code">Ed25519</span>, <span class="sc-code">X25519</span>, <span class="sc-code">AES-256-GCM</span>, <span class="sc-code">HKDF-SHA256</span>, SQLCipher, Tor), currently with static <span class="sc-code">X25519</span> (Double Ratchet forward secrecy and hybrid post-quantum <span class="sc-code">ML-KEM-768</span> are planned for a future major release). The full app has not yet undergone an independent third-party security audit.</li>
+      </ul>
+    </section>
+
+    <!-- 9. Collapsible FAQ -->
     <section
       id="faq"
       class="space-y-3 scroll-mt-20"
     >
       <h2 class="text-xl font-bold">
-        8. Frequently Asked Questions
+        9. Frequently Asked Questions
       </h2>
       <div class="space-y-2.5">
         <details
